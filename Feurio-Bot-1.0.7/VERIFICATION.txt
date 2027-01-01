@@ -1,0 +1,23 @@
+Feurio Bot 1.0.7
+Windows, Node.js 24.24.0. All 95 local tests passed with none skipped.
+See COVERAGE.txt for line, branch and function coverage.
+
+Tests exercised startup, reconnection, command registration, permissions,
+tickets, announcements, welcome, giveaways, scheduling, rate limits, HTTP
+health, phone pairing and revocation, session checks and stream cleanup.
+Fresh connections and reconnects only registered the six supported server
+commands in the empty test server. Unknown channel actions were rejected
+before channel lookup. No existing server rules were modified.
+
+Synthetic memory checks, run separately using an in-memory SQLite database
+and a simulated Discord connection, with no real uploads or network load.
+
+node diagnostics/benchmark.mjs records 1500
+100 tickets and 50 giveaways, 1,500 state reads. Initial RSS 51.9 MiB,
+final 74.8 MiB, peak 75.2 MiB.
+
+node diagnostics/benchmark.mjs idle 86400
+86,400 accelerated scheduler ticks and 5,760 state reads. Initial RSS
+51.6 MiB, final 63.4 MiB, peak 64.6 MiB. This is a simulation, not a
+24-hour deployment. These measurements do not establish the cause of an
+outage, production memory use or savings against a previous release.
